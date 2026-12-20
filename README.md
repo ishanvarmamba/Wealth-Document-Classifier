@@ -77,6 +77,24 @@ A full run of 36 documents on Claude Haiku 5.5 costs about a cent or less, so th
 
 Record the problem, your approach, overall and tricky-document accuracy, cost per million documents across the four setups, and one failure you found and fixed.
 
+## Results
+
+Model: Claude Haiku 5.5, 36 synthetic documents across six types.
+
+Accuracy	x% (n/36)
+Average tokens per document	3,281 cached instructions, ~416 document, ~49 output
+
+Cost per 1,000 documents
+
+Setup	Cost	Saving
+No caching, no batch	$0.39	0%
+Prompt caching	$0.10	75%
+Batch API	$0.20	50%
+Batch + caching	$0.05	87%
+
+Caching serves the 3,281-token instructions at about 10% of the normal input price. Batch halves the price again for work that can wait; a 10-document batch finished in about 6 minutes. Cost figures are estimates from measured token counts at December 2026 list prices. Data is synthetic and the test set is small, so treat accuracy as a smoke test, not a benchmark.
+
+
 ## Docs used
 
 - [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
