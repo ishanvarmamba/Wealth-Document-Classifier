@@ -1,99 +1,106 @@
-# Day 1: Sort wealth documents with Claude
+# Wealth Document Classifier
 
-A classifier that reads synthetic Canadian wealth-management documents and sorts each one into six types: statement, tax slip, trade confirmation, KYC form, beneficiary form, or other. It uses three Claude API features that matter in production:
+Classifies wealth-management documents into six types using the Claude API: **statement, tax slip, trade confirmation, KYC form, beneficiary form, other**. Built to show how to run LLM classification in production: guaranteed output shape, low cost, and measured accuracy.
 
-- **Structured outputs**, so every answer is valid JSON in exactly your shape
-- **Prompt caching**, so the long instructions are paid for once, not with every document
-- **Message Batches**, so a big job runs at half price
+**All data is synthetic**: invented firms and securities, fake people, masked numbers. No real client data is used or should ever be added.
 
-Everything here is synthetic: invented firms and securities, fake people, masked numbers. Never put real client data in this repo.
+## Why this exists
 
-## What's in the folder
+Document intake is a real bottleneck in wealth management. Every statement, tax slip and form has to be identified before it can be filed, checked or routed. This project tests one answer to that problem and measures what it costs.
 
-| File | What it does |
+## What it demonstrates
+
+| Technique | What it does here |
 |---|---|
-| `make_docs.py` | Makes 36 labelled fake documents, 6 per type, including deliberately tricky ones |
-| `prompts/instructions.md` | The classifier's instructions: definitions, decision rules and examples. This is the part that gets cached |
-| `classify.py` | Runs the classifier on one document, on every document one by one, or as a batch |
-| `evaluate.py` | Scores a run: accuracy, precision and recall per type, a confusion table, every miss, and cost per 1,000 documents |
-| `tests/test_offline.py` | Checks request shapes, the batch flow and the cost maths against a fake API, so it costs nothing |
-
-## Setup (about 10 minutes)
-
-You need Python 3.10 or later.
-
-```bash
-cd day1_classifier
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Create an API key in the [Claude Console](https://platform.claude.com), and set a monthly spend limit on your workspace first. The API has no free tier: buy credits ($5 minimum), or claim the API credits included with a Max, Ultra or Team plan.
-
-```bash
-export ANTHROPIC_API_KEY="sk-ant-..."        # Windows PowerShell: $env:ANTHROPIC_API_KEY="sk-ant-..."
-```
-
-## Run it, step by step
-
-1. **Make the documents.** `python make_docs.py` writes `data/docs/doc_001.txt` to `doc_036.txt` and the right answers to `data/labels.csv`. Open a few of each type.
-2. **Check what gets cached.** `python classify.py tokens` counts the tokens in the instructions. The count must be at least 512, or Haiku 5.5 silently won't cache it.
-3. **Classify one document.** `python classify.py one data/docs/doc_001.txt` prints the JSON answer and the token usage.
-4. **Classify all of them, with caching.** `python classify.py sync`. Watch the output: the first request writes the cache, and every request after it reads the cache. Then score the run with `python evaluate.py results/sync.jsonl`.
-5. **Run the same thing without caching.** `python classify.py sync --no-cache`, then `python evaluate.py results/sync_nocache.jsonl`. Compare the "This run" cost lines.
-6. **Run it as a batch.** `python classify.py batch` submits all 36 documents together and checks the status every 30 seconds. Most batches finish within an hour. If you stop the script, collect the results later with `python classify.py batch --resume <batch id>`. Then run `python evaluate.py results/batch.jsonl`.
-7. **Run the offline tests.** `pytest -q` needs no API key.
-
-Add `--limit 5` to any run to try a few documents first, and `--model claude-sonnet-5-5` to compare models.
-
-## Done when
-
-- `results/` has a report for each run (`*_report.md`) showing accuracy, the misses, and cost per 1,000 documents for all four setups.
-- You can explain each of the three techniques below in two sentences, without notes.
-
-## How the three techniques work
-
-**Structured outputs.** The request includes `output_config={"format": {"type": "json_schema", "schema": ...}}`, and Claude's answer is constrained to that schema. `anthropic.transform_schema()` builds a compatible schema from the Pydantic model, and for single calls `client.messages.parse()` does the work for you and returns `parsed_output`. Still check `stop_reason`, because a refusal or hitting `max_tokens` can leave output that doesn't match. Enum values can also come back in a different case, so `DocType` accepts any capitalization.
-
-**Prompt caching.** `cache_control` on the system block marks the end of the cached prefix. The first request writes the cache, at 1.25 times the input price for a 5-minute cache or twice the price for a 1-hour one. Later requests read it at a tenth of the input price on Haiku 5.5. The document comes after the breakpoint, because caching text that changes on every request only adds write charges. Two things trip people up. Haiku 5.5 only caches prefixes of 512 tokens or more, and a shorter prefix fails silently. And any change to the instructions or the schema starts a new cache.
-
-**Message Batches.** One batch holds up to 100,000 requests or 256 MB and runs at half price. Most batches finish within an hour. Any request not processed within 24 hours expires and isn't billed, and results are kept for 29 days. Every request needs a `custom_id`, because results come back in any order. The script uses the 1-hour cache because a batch can outlast a 5-minute cache. Cache hits inside a batch are best-effort, so check `cache_read_input_tokens` in the results.
-
-## What it costs
-
-A full run of 36 documents on Claude Haiku 5.5 costs about a cent or less, so the whole day should stay well under $1. `evaluate.py` shows the real figure for every run.
-
-## Make it yours (this is where the learning happens)
-
-- Read every miss in the report, along with Claude's evidence. Change one rule in `prompts/instructions.md`, rerun, and write down the score before and after.
-- The tricky documents test whether Claude follows rules the instructions spell out. To test how it generalizes, add tricky cases the instructions don't mention, such as a T4A slip, a T2033 transfer form, or a scanned page full of OCR errors.
-- Don't copy test documents into the prompt's examples. Your score would go up, but it would no longer mean anything. This is called leakage, and interviewers ask about it.
-- Run `--model claude-sonnet-5-5` and compare accuracy against cost per 1,000 documents. Is the better model worth the price for this job?
-- Add a seventh type, such as account transfer forms. Update `DocType`, the instructions and `make_docs.py`. Notice that the first run after the change writes a new cache.
-- Check whether "high" confidence is honest. If high-confidence answers are sometimes wrong, you can't route documents on confidence yet, which matters on Day 5.
-
-## For your notes and post
-
-Record the problem, your approach, overall and tricky-document accuracy, cost per million documents across the four setups, and one failure you found and fixed.
+| **Structured outputs** | Every answer is valid JSON in a fixed schema: `doc_type`, `confidence`, `evidence`. Nothing downstream has to parse free text. |
+| **Prompt caching** | The 3,281-token instructions are written to the cache once, then read at about 10% of the normal input price on every document. |
+| **Message Batches** | The whole set runs as one batch at half price, for work that doesn't need an instant answer. |
+| **Evaluation** | Accuracy, precision and recall per type, a confusion table, every miss with the model's evidence, and cost per 1,000 documents. |
 
 ## Results
 
-Model: Claude Haiku 5.5, 36 synthetic documents across six types.
+Run on Claude Haiku 5.5. The numbers below come from the first 10 of the 36 documents and are a smoke test, not a benchmark.
 
-Accuracy	x% (n/36)
-Average tokens per document	3,281 cached instructions, ~416 document, ~49 output
+| Measure | Result |
+|---|---|
+| Accuracy | 100% (10/10), including 3 deliberately tricky documents |
+| Confidence | All 10 answers were "high" and all were correct |
+| Tokens per document | 3,281 cached instructions, about 416 document, about 49 output |
+| Batch turnaround | 10 requests finished in about 6 minutes |
 
-Cost per 1,000 documents
+**Cost per 1,000 documents**
 
-Setup	Cost	Saving
-No caching, no batch	$0.39	0%
-Prompt caching	$0.10	75%
-Batch API	$0.20	50%
-Batch + caching	$0.05	87%
+| Setup | Cost | Saving |
+|---|---|---|
+| No caching, no batch | $0.39 | 0% |
+| Prompt caching | $0.10 | 75% |
+| Batch API | $0.20 | 50% |
+| Batch and caching | $0.05 | 87% |
 
-Caching serves the 3,281-token instructions at about 10% of the normal input price. Batch halves the price again for work that can wait; a 10-document batch finished in about 6 minutes. Cost figures are estimates from measured token counts at December 2026 list prices. Data is synthetic and the test set is small, so treat accuracy as a smoke test, not a benchmark.
+Cost figures are estimates from measured token counts at December 2026 list prices. They assume a warm cache, and cache hits inside a batch are best-effort, so the last row is a best case.
 
+## How it works
+
+1. `make_docs.py` generates labelled synthetic documents.
+2. `classify.py` sends each document to Claude with the cached instructions in `prompts/instructions.md`, and a schema that forces the answer into the three fields.
+3. `evaluate.py` compares the answers with the true labels and reports accuracy and cost.
+
+## Project layout
+
+| File | Purpose |
+|---|---|
+| `make_docs.py` | Generates 36 labelled synthetic documents, 6 per type, including tricky cases |
+| `prompts/instructions.md` | Definitions, decision rules and examples (the cached part) |
+| `classify.py` | Classifies one document, all documents in sequence, or all documents as a batch |
+| `evaluate.py` | Scores a run and prints accuracy, confusion table, misses and cost per 1,000 documents |
+| `tests/test_offline.py` | Offline tests against a fake API, so they need no key and cost nothing |
+
+## Run it
+
+You need Python 3.10 or later and an Anthropic API key. Set a spending limit in the Claude Console before you start.
+
+```bash
+git clone https://github.com/ishanvarmamba/Wealth-Document-Classifier.git
+cd Wealth-Document-Classifier
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Create a file named `.env` in the project folder (it is git-ignored) containing:
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+Then:
+
+```bash
+python make_docs.py                              # make the documents and labels
+python classify.py tokens                        # check the instructions are long enough to cache
+python classify.py one data/docs/doc_001.txt     # classify one document
+python classify.py sync                          # classify all, with caching
+python evaluate.py results/sync.jsonl            # score the run
+python classify.py batch                         # run all as one batch
+python evaluate.py results/batch.jsonl           # score the batch
+pytest -q                                        # offline tests, no key needed
+```
+
+Useful options: `--limit 5` to try a few documents, `--model claude-sonnet-5-5` to compare models, and `sync --no-cache` to measure the cost without caching. If you stop a batch, collect it later with `python classify.py batch --resume <batch id>`.
+
+A full run of 36 documents on Haiku 5.5 costs roughly a cent.
+
+## Design notes
+
+- **Structured outputs.** The request sets `output_config` with a JSON schema built from a Pydantic model. The script checks `stop_reason`, because a refusal or a cut-off can leave output that doesn't match. Enum values can come back in a different case, so the parser accepts any capitalization.
+- **Caching.** The cache breakpoint sits on the instructions, and the document comes after it, because text that changes on every request should not be cached. Haiku 5.5 only caches prefixes of at least 512 tokens, and a shorter prefix fails silently, so the `tokens` command checks it. Any change to the instructions or the schema starts a new cache, and each model keeps its own.
+- **Batches.** Every request has a `custom_id`, because results come back in any order. The script uses the 1-hour cache, since a batch can outlast a 5-minute one.
+
+## Limitations
+
+- Synthetic data only. Real documents have scan noise, odd layouts and edge cases that these do not.
+- The test set is small, and perfect accuracy on easy documents proves little. The next steps are more documents, harder cases such as T4A slips, transfer forms and OCR errors, and a check that "high" confidence stays honest as the data gets harder.
+- Test documents must not be copied into the prompt's examples, or the score stops meaning anything.
 
 ## Docs used
 
