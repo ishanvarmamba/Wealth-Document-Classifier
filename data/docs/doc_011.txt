@@ -1,0 +1,15 @@
+MAPLE HARBOUR INVESTMENTS
+SWITCH CONFIRMATION
+
+Account holder: Morgan Marsh
+Account: Non-registered    Account number: ***-***5138
+Trade date: 2026-04-13    Settlement date: 2026-04-14
+
+Switched out of: Granite Bay Canadian Bond ETF
+  Units: 873.400   Net asset value per unit: $26.95   Value: $23,538.13
+Switched into: Maple Harbour Global Balanced Fund
+  Units: 911.977   Net asset value per unit: $25.81
+Switch fee: $0.00
+
+In a non-registered account, a switch between funds is a disposition for tax purposes.
+It will be reported on your T5008 slip and will appear on your next account statement.

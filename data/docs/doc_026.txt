@@ -1,0 +1,37 @@
+CEDARVIEW CAPITAL MANAGEMENT
+KNOW YOUR CLIENT (KYC) UPDATE
+
+Account type: RESP    Account number: ***-***9562
+
+Section 1. Personal information
+Full name: Matthew Harrington
+Date of birth: 1987-08-12
+Address: 30923 Thomas Crescent, South Holly, YT H5E2H1
+Phone: (604) 555-5272    Email: barbara66@example.net
+Occupation: Engineer, civil (contracting)    Employer: Vargas Ltd
+
+Section 2. Financial situation
+Annual income: $50,000 to $99,999
+Net worth, excluding your home: $1,000,000 to $4,999,999
+Liquid assets: $500,000 or more
+
+Section 3. Investment knowledge
+Knowledge: Good
+
+Section 4. Risk profile and objectives
+Risk tolerance: Low to medium
+Time horizon: 6 to 10 years
+Objectives: Income 60%, growth 40%
+
+Section 5. Trusted contact person
+Name: Michael Turner    Relationship: Child    Phone: (514) 555-8491
+
+Section 6. Politically exposed persons and third parties
+Are you a politically exposed person, or a family member or close associate of one?  No
+Will anyone other than you give instructions for this account?  No
+
+Section 7. Declaration
+I confirm that the information in this form is complete and accurate, and I will tell you
+about any material change.
+Client signature: ______________________    Date: ____________
+Advisor signature: _____________________

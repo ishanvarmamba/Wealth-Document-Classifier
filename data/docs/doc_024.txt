@@ -1,0 +1,11 @@
+CEDARVIEW CAPITAL MANAGEMENT
+INVOICE    Invoice number: INV-2026-51114    Date: August 17, 2026
+
+Bill to: Colin Terry
+Description: Discretionary portfolio management fee, third quarter of 2026
+Average assets under management: $1,027,796.00    Annual fee rate: 1.10%
+Fee for the quarter: $2,826.44
+HST (13%): $367.44
+Total: $3,193.88
+
+The total will be debited from account ***-***7149 within 10 business days.

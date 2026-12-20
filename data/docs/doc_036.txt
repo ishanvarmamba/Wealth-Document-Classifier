@@ -1,0 +1,19 @@
+MAPLE HARBOUR INVESTMENTS
+CONFIRMATION OF TRANSACTION
+Please keep this confirmation for your records.
+
+Account holder: Steven Houston
+Account type: Non-registered    Account number: ***-***9105
+Trade date: 2026-07-20    Settlement date: 2026-07-21
+
+We sold for your account:
+Quantity: 425
+Security: Borealis Rail Corp. (BRLR)    Market: TSX
+Price: $88.39
+Gross amount: $37,565.75
+Commission: $24.95
+Net amount: $37,540.80
+Order type: Limit    Capacity: Agent
+
+This trade is subject to the rules and customs of the marketplace where it was executed.
+Please tell your advisor about any error within 10 days of receiving this confirmation.

@@ -1,0 +1,19 @@
+NORTHFIELD WEALTH PARTNERS
+CONFIRMATION OF TRANSACTION
+Please keep this confirmation for your records.
+
+Account holder: Tommy Evans
+Account type: TFSA    Account number: ***-***6570
+Trade date: 2026-10-08    Settlement date: 2026-10-09
+
+We bought for your account:
+Quantity: 400
+Security: Borealis Rail Corp. (BRLR)    Market: TSX
+Price: $19.97
+Gross amount: $7,988.00
+Commission: $24.95
+Net amount: $8,012.95
+Order type: Market    Capacity: Agent
+
+This trade is subject to the rules and customs of the marketplace where it was executed.
+Please tell your advisor about any error within 10 days of receiving this confirmation.

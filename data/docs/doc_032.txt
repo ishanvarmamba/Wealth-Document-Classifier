@@ -1,0 +1,19 @@
+CEDARVIEW CAPITAL MANAGEMENT
+TRADE CONFIRMATION
+Please keep this confirmation for your records.
+
+Account holder: Antonio Wall
+Account type: RRSP    Account number: ***-***7062
+Trade date: 2026-10-27    Settlement date: 2026-10-28
+
+We bought for your account:
+Quantity: 775
+Security: Snowline Copper Mines Ltd. (SNCM)    Market: TSX
+Price: $77.67
+Gross amount: $60,194.25
+Commission: $6.95
+Net amount: $60,201.20
+Order type: Limit    Capacity: Agent
+
+This trade is subject to the rules and customs of the marketplace where it was executed.
+Please tell your advisor about any error within 10 days of receiving this confirmation.

@@ -1,0 +1,37 @@
+doc_id,doc_type,variant,tricky
+doc_001,trade_confirm,standard,no
+doc_002,statement,statement with a tax information section,yes
+doc_003,statement,standard,no
+doc_004,trade_confirm,standard,no
+doc_005,other,meeting notes that discuss KYC and beneficiaries,yes
+doc_006,tax_slip,standard,no
+doc_007,kyc_form,standard,no
+doc_008,statement,standard,no
+doc_009,kyc_form,standard,no
+doc_010,other,cover letter that mentions tax slips,yes
+doc_011,trade_confirm,fund switch that mentions tax slips and statements,yes
+doc_012,tax_slip,standard,no
+doc_013,kyc_form,standard,no
+doc_014,beneficiary_form,standard,no
+doc_015,tax_slip,standard,no
+doc_016,beneficiary_form,standard,no
+doc_017,other,market commentary newsletter,no
+doc_018,beneficiary_form,standard,no
+doc_019,beneficiary_form,client letter asking to change a beneficiary,yes
+doc_020,kyc_form,account application with a beneficiary section,yes
+doc_021,other,privacy notice,no
+doc_022,tax_slip,standard,no
+doc_023,statement,standard,no
+doc_024,other,management fee invoice,no
+doc_025,beneficiary_form,standard,no
+doc_026,kyc_form,standard,no
+doc_027,tax_slip,standard,no
+doc_028,kyc_form,standard,no
+doc_029,other,request to change contact details only,yes
+doc_030,trade_confirm,standard,no
+doc_031,tax_slip,RRSP contribution receipt instead of a numbered-box slip,yes
+doc_032,trade_confirm,standard,no
+doc_033,statement,standard,no
+doc_034,beneficiary_form,standard,no
+doc_035,statement,standard,no
+doc_036,trade_confirm,standard,no

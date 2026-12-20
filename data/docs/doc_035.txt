@@ -1,0 +1,34 @@
+GRANITE BAY SECURITIES
+845 Kelly Estate, Smithview, ON X9E 4M3
+
+Your Account Statement
+Statement period: January 1, 2026 to March 31, 2026
+
+Prepared for:
+David Tran
+809 Burns Creek
+Natashaport, NB K8C 2C9
+
+Account type: RRSP              Account number: ***-***2677
+Your advisor: Betty Alvarez     Phone: (902) 555-7216
+
+ACCOUNT SUMMARY
+Opening market value                     $401,447.24
+Deposits and contributions                 $3,654.79
+Withdrawals                                    $0.00
+Change in market value                    $22,503.89
+Closing market value                     $427,605.92
+
+HOLDINGS ON MARCH 31, 2026
+Security                                    Quantity     Price   Market value
+Borealis Rail Corp.                            3,617     43.24     156,399.08
+Cedarview High Interest Savings Fund           1,199    131.64     157,836.36
+Tundra Telecom Inc.                            1,212     93.54     113,370.48
+
+ACTIVITY THIS PERIOD
+2026-01-15  Contribution                                                 $3,654.79
+2026-02-20  Dividend reinvested: Maple Harbour Global Balanced Fund         $95.59
+2026-03-31  Management fee                                                -$149.18
+
+Please review this statement and tell us about any errors within 45 days.
+Investments are not guaranteed, their values change often, and past performance may not be repeated.

@@ -1,0 +1,19 @@
+CEDARVIEW CAPITAL MANAGEMENT
+TRADE CONFIRMATION
+Please keep this confirmation for your records.
+
+Account holder: Spencer Johnston
+Account type: Non-registered    Account number: ***-***9016
+Trade date: 2026-08-24    Settlement date: 2026-08-25
+
+We sold for your account:
+Quantity: 300
+Security: Tundra Telecom Inc. (TNDT)    Market: TSX
+Price: $30.07
+Gross amount: $9,021.00
+Commission: $6.95
+Net amount: $9,014.05
+Order type: Market    Capacity: Agent
+
+This trade is subject to the rules and customs of the marketplace where it was executed.
+Please tell your advisor about any error within 10 days of receiving this confirmation.

@@ -1,0 +1,37 @@
+GRANITE BAY SECURITIES
+KNOW YOUR CLIENT (KYC) UPDATE
+
+Account type: Non-registered    Account number: ***-***9224
+
+Section 1. Personal information
+Full name: Renee Hogan
+Date of birth: 1950-11-02
+Address: 651 Smith Manor Suite 165, Zimmermanchester, MB Y7V5T6
+Phone: (647) 555-2200    Email: mariahmiller@example.com
+Occupation: Financial planner    Employer: Hudson-Barnett
+
+Section 2. Financial situation
+Annual income: $50,000 to $99,999
+Net worth, excluding your home: $1,000,000 to $4,999,999
+Liquid assets: $100,000 to $499,999
+
+Section 3. Investment knowledge
+Knowledge: Moderate
+
+Section 4. Risk profile and objectives
+Risk tolerance: Medium
+Time horizon: Less than 3 years
+Objectives: Growth 70%, income 30%
+
+Section 5. Trusted contact person
+Name: Johnny Nguyen    Relationship: Sibling    Phone: (514) 555-3584
+
+Section 6. Politically exposed persons and third parties
+Are you a politically exposed person, or a family member or close associate of one?  No
+Will anyone other than you give instructions for this account?  No
+
+Section 7. Declaration
+I confirm that the information in this form is complete and accurate, and I will tell you
+about any material change.
+Client signature: ______________________    Date: ____________
+Advisor signature: _____________________

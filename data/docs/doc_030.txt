@@ -1,0 +1,19 @@
+LAKESHORE PRIVATE WEALTH
+TRADE CONFIRMATION
+Please keep this confirmation for your records.
+
+Account holder: Randy Shah
+Account type: TFSA    Account number: ***-***3139
+Trade date: 2026-08-03    Settlement date: 2026-08-04
+
+We bought for your account:
+Quantity: 175
+Security: Snowline Copper Mines Ltd. (SNCM)    Market: TSX
+Price: $10.46
+Gross amount: $1,830.50
+Commission: $0.00
+Net amount: $1,830.50
+Order type: Market    Capacity: Agent
+
+This trade is subject to the rules and customs of the marketplace where it was executed.
+Please tell your advisor about any error within 10 days of receiving this confirmation.
